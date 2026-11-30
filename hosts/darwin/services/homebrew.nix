@@ -19,7 +19,6 @@
 		];
     brews = [
       "arp-scan"
-      "atuin"
       "cbonsai"
       "dart"
       "docker-compose"
@@ -28,8 +27,6 @@
       "luarocks"
       "mas"
       "maven"
-      "starship"
-      "tmux"
       "tree-sitter-cli"
       "tty-clock"
       "webp"

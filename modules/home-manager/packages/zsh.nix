@@ -96,7 +96,7 @@
       ngc = "nix-collect-garbage --delete-old && sudo nix-collect-garbage -d";
       pipes = "pipes-rs";
       rd = "rm -rf .DS_Store";
-      rebuild = "sudo -H env HOME=/var/root nix flake update --flake /Users/lush/.config/nix-darwin && sudo -H env HOME=/var/root darwin-rebuild switch --flake /Users/lush/.config/nix-darwin";
+      rebuild = "sudo -H env HOME=/var/root nix flake update --flake $HOME/.config/nix-darwin && sudo -H env HOME=/var/root darwin-rebuild switch --impure --flake $HOME/.config/nix-darwin#mac";
       reload = "exec zsh -l";
       n = "nvim";
       sn = "sudo -Es nvim";

@@ -14,7 +14,7 @@
     };
 
     darwin = {
-      url = "github:LnL7/nix-darwin/master";
+      url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,40 +23,28 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-homebrew = {
-      url = "github:zhaofengli-wip/nix-homebrew";
-      inputs.brew-src = {
-        url = "github:Homebrew/brew";
-        flake = false;
-      };
-    };
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
   };
 
   outputs = { self, darwin, nixpkgs, home-manager, nix-homebrew, ... } @inputs:
 
   let
-    user = "lush";
+    # I read the account from `sudo`, so the same config installs under any username; this needs `--impure`.
+    user =
+      let sudoUser = builtins.getEnv "SUDO_USER";
+      in if sudoUser == "" then throw "Build this through sudo with --impure: run update-darwin." else sudoUser;
     nixpkgsConfig = {
       config = {
         allowUnfree = true;
-        allowUnsupportedSystem = true;
-        allowBroken = true;
       };
     };
   in
   {
-    darwinConfigurations = rec {
-      odinsbeard = darwin.lib.darwinSystem {
+    darwinConfigurations = {
+      mac = darwin.lib.darwinSystem {
         system = "aarch64-darwin";
-        lib = nixpkgs.lib;
         specialArgs = { inherit inputs; };
         modules = [
-          ({ pkgs, ... }: {
-            nix.settings = {
-              experimental-features = [ "nix-command" "flakes" ];
-            };
-          })
-
           home-manager.darwinModules.home-manager
           nix-homebrew.darwinModules.nix-homebrew
 
@@ -82,31 +70,6 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.users.${user} = import ./modules/home-manager;
-          }
-          {
-            nixpkgs.overlays = [
-              (final: prev: {
-                buildEnv = args:
-                  let
-                    args' =
-                      if builtins.hasAttr "pathsToLink" args && builtins.isString args.pathsToLink
-                      then args // { pathsToLink = [ args.pathsToLink ]; }
-                      else args;
-                  in
-                    prev.buildEnv args';
-
-                gitfetch = prev.gitfetch.overridePythonAttrs (old: {
-                  propagatedBuildInputs = (old.propagatedBuildInputs or []) ++ [
-                    prev.python3Packages.webcolors
-                  ];
-                });
-
-                fnm = prev.fnm.overrideAttrs (old: {
-                  nativeBuildInputs = old.nativeBuildInputs ++ [ prev.pkg-config ];
-                  buildInputs = (old.buildInputs or []) ++ [ prev.zstd ];
-                });
-              })
-            ];
           }
           ./hosts/darwin
         ];

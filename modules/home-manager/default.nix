@@ -62,7 +62,6 @@
       pipes-rs
       pngquant
       postgresql
-      raycast
       ripgrep-all
       rustup
       scc
@@ -71,6 +70,7 @@
       sqlitebrowser
       supabase-cli
       tealdeer
+      tmux
       tree
       uv
       weather
@@ -108,12 +108,6 @@
       })
     ];
   };
-
-  home.file."Library/Application Support/nushell/config.nu".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/nushell/config.nu";
-
-  home.file."Library/Application Support/nushell/env.nu".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/nushell/env.nu";
 
   # The manpage re-evaluates every home-manager option on each rebuild.
   manual.manpages.enable = false;

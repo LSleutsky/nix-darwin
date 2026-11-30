@@ -1,15 +1,16 @@
 { config, lib, pkgs, ... }:
 
 let
+  user = config.system.primaryUser;
   update-darwin = pkgs.writeShellScriptBin "update-darwin" ''
     set -euo pipefail
 
-    USER_HOME="/Users/lush"
+    USER_HOME="/Users/${user}"
     CONFIG_DIR="''${USER_HOME}/.config/nix-darwin"
     ROOT_DIR="/var/root/nix-darwin-build"
     DATE=$(date +%F)
 
-    sudo -u lush nix flake update --flake "$CONFIG_DIR"
+    sudo -u ${user} nix flake update --flake "$CONFIG_DIR"
 
     sudo rm -rf "$ROOT_DIR"
     sudo mkdir -p "$ROOT_DIR"
@@ -29,19 +30,19 @@ let
     fi
 
     rebuild_status=0
-    sudo -H env HOME=/var/root darwin-rebuild switch --flake "$ROOT_DIR" || rebuild_status=$?
+    sudo -H env HOME=/var/root darwin-rebuild switch --impure --flake "$ROOT_DIR#mac" || rebuild_status=$?
     if [ "$rebuild_status" -ne 0 ]; then
       echo "error: darwin-rebuild exited ''${rebuild_status}; reverting flake.lock, nothing committed or pushed." >&2
-      sudo -u lush git checkout -- flake.lock
+      sudo -u ${user} git checkout -- flake.lock
       exit "$rebuild_status"
     fi
 
-    sudo -u lush git add --all
-    if sudo -u lush git diff --cached --quiet; then
+    sudo -u ${user} git add --all
+    if sudo -u ${user} git diff --cached --quiet; then
       echo "No changes to commit."
     else
-      sudo -u lush git commit -m "$COMMIT_MSG"
-      sudo -u lush git push
+      sudo -u ${user} git commit -m "$COMMIT_MSG"
+      sudo -u ${user} git push
     fi
   '';
 in
@@ -64,7 +65,7 @@ in
         Hour = 3;
         Minute = 0;
       };
-      options = "--delete-old";
+      options = "--delete-older-than 14d";
     };
     optimise = {
       automatic = true;
@@ -81,13 +82,10 @@ in
   };
 
   environment = {
-    darwinConfig = "$HOME/.config/nix-darwin/configuration.nix";
-    shells = with pkgs; [bashInteractive zsh nushell];
+    shells = with pkgs; [bashInteractive zsh];
     systemPackages = [ update-darwin ];
     variables = {
       EDITOR = "nvim";
-      NIXPKGS_ALLOW_BROKEN = "1";
-      NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM = "1";
       SUDO_EDITOR = "nvim";
       PAGER = "less";
       XDG_CONFIG_HOME = "$HOME/.config";
@@ -105,9 +103,9 @@ in
     };
   };
 
-  users.users.lush = {
+  users.users.${user} = {
     description = "Lush Sleutsky";
-    home = "/Users/lush";
+    home = "/Users/${user}";
     shell = pkgs.zsh;
   };
 
