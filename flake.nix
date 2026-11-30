@@ -69,6 +69,11 @@
               enable = true;
               user = "${user}";
               autoMigrate = true;
+              # `brew update-report` only accepts 40-hex revisions, and nix-homebrew's own placeholder is "nix".
+              extraEnv = {
+                HOMEBREW_UPDATE_BEFORE = "0000000000000000000000000000000000000000";
+                HOMEBREW_UPDATE_AFTER = "0000000000000000000000000000000000000000";
+              };
             };
           }
           {

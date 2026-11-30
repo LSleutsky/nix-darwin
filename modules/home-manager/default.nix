@@ -22,6 +22,8 @@
   ];
 
   home = {
+    # I track nixpkgs-unstable and home-manager master, which disagree on the release number after each nixpkgs branch-off.
+    enableNixpkgsReleaseCheck = false;
     stateVersion = "26.05";
     packages = with pkgs; [
       _1password-cli
