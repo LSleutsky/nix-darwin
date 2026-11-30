@@ -68,6 +68,7 @@
       gdf = "git diff ':!flake.lock'";
       gdl = "git diff --shortstat main..HEAD";
       gdn = "git diff --name-only";
+      gf = "gitfetch";
       gfp = "git fetch --all --prune";
       ggf = "git push --force origin $(git symbolic-ref --short HEAD)";
       ggp = "git push origin $(git symbolic-ref --short HEAD)";
