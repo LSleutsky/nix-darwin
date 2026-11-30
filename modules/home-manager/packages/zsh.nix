@@ -51,7 +51,6 @@
       dir = "tree -ad -C -I '.git' -I 'node_modules'";
       df = "df -h";
       ff = "fastfetch";
-      free = "free -mth";
       gaa = "git add --all";
       gac = "git add --all && git commit -m";
       gb = "git branch --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) %(color:green)(%(committerdate:relative)) [%(authorname)]' --sort=-committerdate";
