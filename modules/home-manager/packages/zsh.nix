@@ -74,7 +74,7 @@
       # gl = "git log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
       gl = "serie";
       gp = "git push";
-      gpfl = "git push --force-with-lease";
+      gpf = "git push --force-with-lease";
       grb = "git rebase";
       grba = "git rebase --abort";
       grbc = "git rebase --continue";
