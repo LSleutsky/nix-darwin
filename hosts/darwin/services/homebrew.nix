@@ -29,6 +29,7 @@
       "maven"
       "tree-sitter-cli"
       "tty-clock"
+      "typescript-language-server"
       "webp"
     ];
     casks = [
