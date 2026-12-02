@@ -68,7 +68,7 @@
       gdl = "git diff --shortstat main..HEAD";
       gdn = "git diff --name-only";
       gf = "gitfetch";
-      gfp = "git fetch --all --prune";
+      gfa = "git fetch --all --prune";
       ggf = "git push --force origin $(git symbolic-ref --short HEAD)";
       ggp = "git push origin $(git symbolic-ref --short HEAD)";
       # gl = "git log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
