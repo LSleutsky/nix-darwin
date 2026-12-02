@@ -79,7 +79,7 @@
       grba = "git rebase --abort";
       grbc = "git rebase --continue";
       grd = "git reset --hard origin/$(git_develop_branch)";
-      grm = "git reset --hard origin/$(git_main_branch)";
+      grhm = "git reset --hard origin/$(git_main_branch)";
       gsb = "git status -sb";
       grep = "grep --color=auto";
       history = "history -i";
