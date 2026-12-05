@@ -74,6 +74,7 @@
       tree
       uv
       weather
+      whatcable
       yamllint
       zk
 
