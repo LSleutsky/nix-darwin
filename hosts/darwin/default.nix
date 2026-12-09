@@ -2,6 +2,8 @@
 
 let
   user = config.system.primaryUser;
+  # Menu-path shortcut keys are ESC-separated, and Nix strings have no escape for ESC.
+  esc = builtins.fromJSON ''"\u001b"'';
   update-darwin = pkgs.writeShellScriptBin "update-darwin" ''
     set -euo pipefail
 
@@ -128,6 +130,14 @@ in
           Fill = "@~^f";
           Left = "@~^←";
           Right = "@~^→";
+        };
+        "com.google.Chrome".NSUserKeyEquivalents = {
+          "${esc}Window${esc}Move & Resize${esc}Fill" = "@~^f";
+        };
+        "dev.zed.Zed".NSUserKeyEquivalents = {
+          "${esc}Window${esc}Move & Resize${esc}Left" = "@~^←";
+          "${esc}Window${esc}Move & Resize${esc}Right" = "@~^→";
+          "${esc}Window${esc}Move & Resize${esc}Fill" = "@~^f";
         };
         "com.apple.desktopservices" = {
           DSDontWriteNetworkStores = true;
