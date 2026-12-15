@@ -134,11 +134,11 @@
     "rmatrix": {
       "flake": false,
       "locked": {
-        "lastModified": 1782442016,
-        "narHash": "sha256-zkcJ/ijI/K2SEowIC1W8W0244tRWJfNeYyi+Kb/ywXI=",
+        "lastModified": 1797302779,
+        "narHash": "sha256-ECYneNmC4lnqAyb0nmH5uaHHavmbhDUBrOabOvsbTnM=",
         "owner": "Fierthraix",
         "repo": "rmatrix",
-        "rev": "c5b9c42abaa753211d03e02ccb4772cf8c9deb82",
+        "rev": "d3c354d9fa5eae55e0f555f30194957d2cb83d4c",
         "type": "github"
       },
       "original": {
